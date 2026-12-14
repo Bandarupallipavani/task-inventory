@@ -7,6 +7,7 @@ export const ACTIVITY_COLUMNS = [
   { label: 'Submitted At',         get: (r) => r.submitted_at },
   { label: 'Employee Name',        get: (r) => r.employee_name },
   { label: 'Employee ID',          get: (r) => r.employee_code },
+  { label: 'Phone Number',         get: (r) => r.phone },
   { label: 'Department',           get: (r) => r.department },
   { label: 'Designation',          get: (r) => r.designation },
   { label: 'Section/Responsibility', get: (r) => r.section },
@@ -36,6 +37,7 @@ export const EMPLOYEE_COLUMNS = [
   { label: 'Submitted At',   get: (s) => s.created_at },
   { label: 'Employee Name',  get: (s) => s.employee_name },
   { label: 'Employee ID',    get: (s) => s.employee_code },
+  { label: 'Phone Number',   get: (s) => s.phone },
   { label: 'Department',     get: (s) => s.department },
   { label: 'Designation',    get: (s) => s.designation },
   { label: 'Section/Responsibility', get: (s) => s.section },
@@ -52,6 +54,7 @@ export function flattenActivities(submissions) {
     submitted_at: s.created_at,
     employee_name: s.employee_name,
     employee_code: s.employee_code,
+    phone: s.phone,
     department: s.department,
     designation: s.designation,
     section: s.section

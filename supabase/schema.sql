@@ -11,12 +11,17 @@ create table if not exists public.submissions (
   id              uuid primary key default gen_random_uuid(),
   employee_name   text not null,
   employee_code   text,
+  phone           text,
   department      text not null,
   designation     text not null,
   section         text,
   client_token    text,
   created_at      timestamptz not null default now()
 );
+
+-- Added after the first rollout: existing projects keep their submissions
+-- table, so the column has to be added separately.
+alter table public.submissions add column if not exists phone text;
 
 create table if not exists public.activities (
   id                   uuid primary key default gen_random_uuid(),
@@ -93,7 +98,20 @@ declare
   emp_dept text := btrim(coalesce(employee->>'department', ''));
   emp_desg text := btrim(coalesce(employee->>'designation', ''));
   token    text := nullif(btrim(coalesce(employee->>'client_token', '')), '');
+  emp_phone text := nullif(btrim(coalesce(employee->>'phone', '')), '');
 begin
+  -- store phone digits only, so the CSV is consistent however it was typed:
+  -- "+91 98765 43210", "098765-43210" and "9876543210" all land the same way.
+  if emp_phone is not null then
+    emp_phone := regexp_replace(emp_phone, '\D', '', 'g');
+    -- only strip a country/trunk code when the length proves it is one
+    if length(emp_phone) = 12 and left(emp_phone, 2) = '91' then
+      emp_phone := right(emp_phone, 10);
+    elsif length(emp_phone) = 11 and left(emp_phone, 1) = '0' then
+      emp_phone := right(emp_phone, 10);
+    end if;
+    emp_phone := nullif(emp_phone, '');
+  end if;
   -- basic validation
   if emp_name = '' or emp_dept = '' or emp_desg = '' then
     raise exception 'Employee name, department and designation are required';
@@ -133,10 +151,11 @@ begin
   end if;
 
   insert into public.submissions
-    (employee_name, employee_code, department, designation, section, client_token)
+    (employee_name, employee_code, phone, department, designation, section, client_token)
   values (
     left(emp_name, 200),
     left(nullif(btrim(coalesce(employee->>'employee_code', '')), ''), 100),
+    left(emp_phone, 20),
     left(emp_dept, 200),
     left(emp_desg, 200),
     left(nullif(btrim(coalesce(employee->>'section', '')), ''), 300),
@@ -196,7 +215,9 @@ grant execute on function public.submit_workflow(jsonb, jsonb) to anon, authenti
 -- ---------------------------------------------------------------------
 -- 4. Optional: flat view for ad-hoc export straight from the dashboard
 -- ---------------------------------------------------------------------
-create or replace view public.activity_export
+drop view if exists public.activity_export;
+
+create view public.activity_export
 with (security_invoker = true)
 as
 select
@@ -204,6 +225,7 @@ select
   s.created_at    as submitted_at,
   s.employee_name,
   s.employee_code,
+  s.phone,
   s.department,
   s.designation,
   s.section,

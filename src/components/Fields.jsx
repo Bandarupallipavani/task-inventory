@@ -11,13 +11,16 @@ export function Label({ htmlFor, children, required, hint }) {
   )
 }
 
-export function TextField({ id, label, value, onChange, required, hint, error, placeholder }) {
+export function TextField({ id, label, value, onChange, required, hint, error, placeholder, type, inputMode, maxLength, autoComplete }) {
   return (
     <div className="field">
       <Label htmlFor={id} required={required} hint={hint}>{label}</Label>
       <input
         id={id}
-        type="text"
+        type={type || 'text'}
+        inputMode={inputMode}
+        maxLength={maxLength}
+        autoComplete={autoComplete}
         className={error ? 'invalid' : undefined}
         value={value || ''}
         placeholder={placeholder}

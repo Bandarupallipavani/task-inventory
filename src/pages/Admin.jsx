@@ -68,6 +68,7 @@ function SubmissionCard({ submission, matcher }) {
           <div className="act-meta">
             {[submission.designation, submission.department].filter(Boolean).join(' · ')}
             {submission.employee_code ? ` · ID ${submission.employee_code}` : ''}
+            {submission.phone ? ` · ${submission.phone}` : ''}
           </div>
           <div className="act-meta">
             {acts.length} {acts.length === 1 ? 'activity' : 'activities'} &middot;{' '}

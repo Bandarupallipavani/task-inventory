@@ -13,7 +13,7 @@ const DRAFT_KEY = 'vnr_wf_draft_v1'
 const LAST_KEY = 'vnr_wf_last_submission_v1'
 
 const emptyEmployee = () => ({
-  employee_name: '', employee_code: '', department: '', designation: '', section: ''
+  employee_name: '', employee_code: '', phone: '', department: '', designation: '', section: ''
 })
 
 function newToken() {

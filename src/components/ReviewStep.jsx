@@ -31,6 +31,7 @@ export default function ReviewStep({
         </div>
         <div className="kv">
           <Row label="Employee ID" value={employee.employee_code} />
+          <Row label="Phone Number" value={employee.phone} />
           <Row label="Section / Responsibility" value={employee.section} />
         </div>
       </div>
