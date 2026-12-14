@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { supabase, isConfigured } from '../lib/supabaseClient.js'
 import { DEPARTMENTS } from '../config.js'
 import { toCsv, downloadCsv, stamp } from '../lib/csv.js'
+import { downloadXlsx } from '../lib/xlsx.js'
 import { ACTIVITY_COLUMNS, EMPLOYEE_COLUMNS, flattenActivities } from '../lib/exportColumns.js'
 
 /* ---------------- login ---------------- */
@@ -173,6 +174,13 @@ function Dashboard({ onSignOut }) {
     downloadCsv(`vnrvjiet_workflow_activities_${stamp()}.csv`, toCsv(ACTIVITY_COLUMNS, flat))
   }
 
+  function exportExcel() {
+    downloadXlsx(`vnrvjiet_workflow_${stamp()}.xlsx`, [
+      { name: 'Activities', columns: ACTIVITY_COLUMNS, rows: flattenActivities(filtered) },
+      { name: 'Employees', columns: EMPLOYEE_COLUMNS, rows: filtered }
+    ])
+  }
+
   function exportEmployees() {
     downloadCsv(`vnrvjiet_workflow_employees_${stamp()}.csv`, toCsv(EMPLOYEE_COLUMNS, filtered))
   }
@@ -217,7 +225,10 @@ function Dashboard({ onSignOut }) {
             <input id="f-q" type="text" value={query} placeholder="e.g. certificate"
               onChange={(e) => setQuery(e.target.value)} />
           </div>
-          <button className="btn" onClick={exportActivities} disabled={activityCount === 0}>
+          <button className="btn" onClick={exportExcel} disabled={filtered.length === 0}>
+            Export to Excel (.xlsx)
+          </button>
+          <button className="btn btn-ghost" onClick={exportActivities} disabled={activityCount === 0}>
             Export Activities (CSV)
           </button>
           <button className="btn btn-ghost" onClick={exportEmployees} disabled={filtered.length === 0}>
@@ -226,8 +237,8 @@ function Dashboard({ onSignOut }) {
           <button className="btn btn-plain" onClick={load} disabled={loading}>Refresh</button>
         </div>
         <p className="small muted" style={{ margin: 0 }}>
-          Export uses the current filters. Activities export gives one row per activity &mdash;
-          the sheet to use for analysis.
+          Export uses the current filters. The Excel file has two sheets: Activities (one row
+          per activity &mdash; the sheet to use for analysis) and Employees.
         </p>
       </div>
 

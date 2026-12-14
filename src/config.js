@@ -5,17 +5,20 @@
 export const INSTITUTION = 'VNR VJIET'
 
 // Edit this list to match the departments taking part in the exercise.
+// Branches that share a department are merged onto one line.
 export const DEPARTMENTS = [
-  'Computer Science and Engineering (CSE)',
-  'CSE - Artificial Intelligence and Machine Learning',
-  'CSE - Data Science',
-  'CSE - Cyber Security',
-  'Information Technology (IT)',
-  'Electronics and Communication Engineering (ECE)',
+  'Automobile Engineering (AE)',
+  'Biotechnology (BT)',
+  'Civil Engineering (CE)',
+  'CSE - Artificial Intelligence and Machine Learning, IoT, Robotics and AI (AIML, IOT, RAI)',
+  'CSE - Data Science, Cyber Security, AI and Data Science (DS, CYS, AI&DS)',
+  'Computer Science and Engineering, Computer Science and Business Systems (CSE, CSBS)',
+  'Electronics and Communication Engineering, VLSI (ECE, VLSI)',
   'Electrical and Electronics Engineering (EEE)',
-  'Mechanical Engineering (MECH)',
-  'Civil Engineering (CIVIL)',
-  'Automobile Engineering',
+  'Electronics and Instrumentation Engineering (EIE)',
+  'English',
+  'Information Technology (IT)',
+  'Mechanical Engineering (ME)',
   'Emerging Technologies',
   'Humanities and Sciences',
   'Master of Business Administration (MBA)',
