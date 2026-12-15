@@ -100,7 +100,8 @@ label.field-label {
 .hint { font-size: 13px; color: var(--muted); margin: 0 0 6px; font-weight: 400; }
 .req { color: var(--danger); font-weight: 600; }
 
-input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+input[type="text"], input[type="email"], input[type="password"], input[type="number"],
+input[type="tel"], select, textarea {
   width: 100%;
   padding: 10px 12px;
   font: inherit;
